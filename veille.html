@@ -5,250 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Veille — Gabriel Popa</title>
   <link rel="stylesheet" href="style.css"/>
-  <style>
-    #veille-page { border-bottom: 1px solid var(--border); }
-
-    /* Intro */
-    .veille-intro {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-left: 2px solid var(--accent);
-      padding: 20px 24px;
-      margin-bottom: 48px;
-      font-size: .9rem;
-      font-weight: 300;
-      color: var(--muted);
-      line-height: 1.75;
-    }
-    .veille-intro strong { color: var(--text); font-weight: 500; }
-
-    /* Sujet header */
-    .veille-subject {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      padding: 28px 32px;
-      margin-bottom: 2px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-    }
-    .veille-subject-left { flex: 1; }
-    .veille-num {
-      font-size: .68rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      color: var(--dim);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .veille-topic {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      color: var(--white);
-      margin-bottom: 6px;
-      line-height: 1.2;
-    }
-    .veille-topic em { font-style: italic; color: var(--muted); }
-    .veille-subtitle {
-      font-size: .88rem;
-      color: var(--muted);
-      font-weight: 300;
-    }
-    .veille-badge {
-      font-size: .68rem;
-      font-weight: 600;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--dim);
-      border: 1px solid var(--border);
-      padding: 4px 12px;
-      background: var(--bg3);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Stats row */
-    .veille-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-bottom: 2px;
-    }
-    .veille-stat {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      padding: 20px 24px;
-    }
-    .vs-num {
-      font-family: var(--serif);
-      font-size: 1.8rem;
-      color: var(--white);
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .vs-label {
-      font-size: .7rem;
-      font-weight: 500;
-      letter-spacing: .07em;
-      text-transform: uppercase;
-      color: var(--dim);
-    }
-
-    /* Sections de contenu */
-    .veille-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      margin-bottom: 2px;
-    }
-
-    .veille-block {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      padding: 28px 32px;
-      transition: border-color .25s;
-    }
-    .veille-block:hover { border-color: var(--border2); }
-    .veille-block.full { grid-column: 1 / -1; }
-
-    .vb-label {
-      font-size: .68rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--dim);
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .vb-title {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      color: var(--white);
-      margin-bottom: 10px;
-    }
-
-    .vb-text {
-      font-size: .88rem;
-      font-weight: 300;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-    .vb-text strong { color: var(--text); font-weight: 500; }
-
-    /* Liste à points */
-    .vb-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .vb-list li {
-      display: flex;
-      gap: 12px;
-      font-size: .88rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .vb-list li::before {
-      content: '';
-      display: inline-block;
-      width: 4px; height: 4px;
-      border-radius: 50%;
-      background: var(--border2);
-      flex-shrink: 0;
-      margin-top: 8px;
-    }
-    .vb-list li strong { color: var(--text); font-weight: 500; }
-    .vb-list li.pro::before { background: #6ee77f; }
-    .vb-list li.con::before { background: var(--border2); }
-
-    /* Impact perso */
-    .impact-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2px;
-    }
-    .impact-item {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      padding: 20px 22px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-    .impact-num {
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      color: var(--accent);
-      line-height: 1;
-      flex-shrink: 0;
-      opacity: .5;
-    }
-    .impact-text {
-      font-size: .85rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .impact-text strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 4px; }
-
-    /* Sources */
-    .sources-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .source-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: .82rem;
-      color: var(--muted);
-    }
-    .source-row:first-child { border-top: 1px solid var(--border); }
-    .source-dot {
-      width: 4px; height: 4px;
-      border-radius: 50%;
-      background: var(--border2);
-      flex-shrink: 0;
-    }
-
-    /* Conclusion */
-    .veille-conclusion {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      padding: 36px 40px;
-      margin-top: 2px;
-    }
-    .vc-title {
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      color: var(--white);
-      margin-bottom: 12px;
-    }
-    .vc-title em { font-style: italic; color: var(--muted); }
-    .vc-text {
-      font-size: .92rem;
-      font-weight: 300;
-      color: var(--muted);
-      line-height: 1.85;
-      max-width: 680px;
-    }
-    .vc-text strong { color: var(--text); font-weight: 500; }
-
-    @media (max-width: 700px) {
-      .veille-stats { grid-template-columns: 1fr; }
-      .veille-grid { grid-template-columns: 1fr; }
-      .veille-block.full { grid-column: 1; }
-      .impact-grid { grid-template-columns: 1fr; }
-      .veille-subject { flex-direction: column; }
-    }
-  </style>
 </head>
 <body>
 <div class="page">
@@ -270,7 +26,7 @@
     <div class="section-wrap">
 
       <div class="section-eyebrow reveal">
-        <span class="section-num">05</span>
+        <span class="section-num">06</span>
         <h2 class="section-title">Veille technologique</h2>
         <div class="eyebrow-line"></div>
       </div>
@@ -332,7 +88,7 @@
 
         <div class="veille-block full reveal">
           <div class="vb-label">Focus — GitHub Copilot</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+          <div class="two-col">
             <div>
               <div class="vb-title">L'IA dans votre éditeur</div>
               <p class="vb-text">
@@ -361,7 +117,7 @@
       </div>
 
       <!-- Impact perso -->
-      <div class="veille-block reveal" style="margin-top:2px;margin-bottom:2px;">
+      <div class="veille-block reveal">
         <div class="vb-label">Impact pour un développeur SLAM</div>
         <div class="impact-grid">
           <div class="impact-item">
@@ -406,7 +162,7 @@
       </div>
 
       <!-- Sources -->
-      <div class="veille-block reveal" style="margin-top:2px;">
+      <div class="veille-block reveal">
         <div class="vb-label">Sources</div>
         <div class="sources-list">
           <div class="source-row"><div class="source-dot"></div>github.com — Site officiel</div>
