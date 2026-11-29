@@ -5,162 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Contact — Gabriel Popa</title>
   <link rel="stylesheet" href="style.css"/>
-  <style>
-    #contact-page {
-      min-height: calc(100vh - 60px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .contact-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: var(--section-p);
-      width: 100%;
-    }
-
-    .contact-heading {
-      font-family: var(--serif);
-      font-size: clamp(2.4rem, 6vw, 5rem);
-      font-weight: 400;
-      line-height: .95;
-      letter-spacing: -.02em;
-      color: var(--white);
-      margin-bottom: 48px;
-    }
-    .contact-heading em { font-style: italic; color: var(--muted); }
-
-    /* Cards */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-bottom: 56px;
-    }
-
-    .contact-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      padding: 28px;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: relative;
-      overflow: hidden;
-      transition: border-color .2s;
-    }
-    .contact-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      height: 1px; width: 0;
-      background: var(--accent);
-      transition: width .3s ease;
-    }
-    .contact-card:hover { border-color: var(--border2); }
-    .contact-card:hover::after { width: 100%; }
-
-    .cc-label {
-      font-size: .68rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--dim);
-    }
-    .cc-val {
-      font-size: .88rem;
-      color: var(--muted);
-      transition: color .2s;
-      word-break: break-all;
-    }
-    .contact-card:hover .cc-val { color: var(--text); }
-
-    .cc-arrow {
-      margin-top: auto;
-      font-size: .75rem;
-      color: var(--dim);
-      transition: color .2s, gap .2s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .contact-card:hover .cc-arrow { color: var(--accent); gap: 10px; }
-
-    /* Form */
-    .contact-form {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      padding: 36px;
-      max-width: 640px;
-    }
-
-    .form-title {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      color: var(--text);
-      margin-bottom: 28px;
-    }
-
-    .form-row { margin-bottom: 18px; }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-
-    .form-label {
-      display: block;
-      font-size: .7rem;
-      font-weight: 600;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--dim);
-      margin-bottom: 8px;
-    }
-
-    .form-input,
-    .form-textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: .88rem;
-      padding: 10px 14px;
-      outline: none;
-      transition: border-color .2s;
-      resize: none;
-    }
-    .form-input:focus,
-    .form-textarea:focus { border-color: var(--border2); }
-    .form-input::placeholder,
-    .form-textarea::placeholder { color: var(--dim); }
-    .form-textarea { height: 110px; }
-
-    .form-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 24px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .form-hint {
-      font-size: .72rem;
-      color: var(--dim);
-    }
-
-    #send-feedback {
-      font-size: .72rem;
-      font-weight: 500;
-      color: #6ee77f;
-      display: none;
-    }
-
-    @media (max-width: 900px) {
-      .contact-grid { grid-template-columns: 1fr; }
-      .form-row-2 { grid-template-columns: 1fr; }
-    }
-  </style>
 </head>
 <body>
 <div class="page">
@@ -179,7 +23,7 @@
   </nav>
 
   <section id="contact-page">
-    <div class="contact-inner">
+    <div class="section-wrap">
 
       <div class="section-eyebrow reveal">
         <span class="section-num">07</span>
@@ -187,55 +31,71 @@
         <div class="eyebrow-line"></div>
       </div>
 
-      <h3 class="contact-heading reveal">Travaillons<br><em>ensemble</em></h3>
+      <h1 class="contact-heading reveal">
+        Travaillons<br><em>ensemble.</em>
+      </h1>
 
-      <div class="contact-grid reveal">
+      <p class="contact-lead reveal">
+        Disponible pour un stage, un projet ou simplement une discussion.
+        N'hésitez pas à me contacter via l'un des canaux ci-dessous ou directement via le formulaire.
+      </p>
 
-        <a href="mailto:gabriel.popapro94@gmail.com" class="contact-card">
-          <span class="cc-label">Email</span>
-          <span class="cc-val">gabriel.popapro94@gmail.com</span>
-          <span class="cc-arrow">Envoyer un mail &rarr;</span>
+      <!-- Liens directs -->
+      <div class="contact-links reveal">
+
+        <a href="mailto:gabriel.popapro94@gmail.com" class="contact-link">
+          <span class="cl-label">Email</span>
+          <span class="cl-val">gabriel.popapro94@gmail.com</span>
+          <span class="cl-arrow">Envoyer &rarr;</span>
         </a>
 
-        <a href="https://github.com/xelecx" target="_blank" class="contact-card">
-          <span class="cc-label">GitHub</span>
-          <span class="cc-val">github.com/xelecx</span>
-          <span class="cc-arrow">Voir le profil &rarr;</span>
+        <a href="https://github.com/xelecx" target="_blank" rel="noopener" class="contact-link">
+          <span class="cl-label">GitHub</span>
+          <span class="cl-val">github.com/xelecx</span>
+          <span class="cl-arrow">Voir le profil &rarr;</span>
         </a>
 
-        <a href="https://xelecx.github.io/" target="_blank" class="contact-card">
-          <span class="cc-label">Site</span>
-          <span class="cc-val">xelecx.github.io</span>
-          <span class="cc-arrow">Visiter &rarr;</span>
+        <a href="https://xelecx.github.io/" target="_blank" rel="noopener" class="contact-link">
+          <span class="cl-label">Site</span>
+          <span class="cl-val">xelecx.github.io</span>
+          <span class="cl-arrow">Visiter &rarr;</span>
         </a>
 
       </div>
 
-      <div class="contact-form reveal">
-        <div class="form-title">Envoyer un message</div>
-        <div class="form-row-2">
-          <div class="form-row">
-            <label class="form-label" for="fname">Nom</label>
-            <input class="form-input" id="fname" type="text" placeholder="Votre nom" autocomplete="off"/>
-          </div>
-          <div class="form-row">
-            <label class="form-label" for="femail">Email</label>
-            <input class="form-input" id="femail" type="email" placeholder="votre@email.com" autocomplete="off"/>
+      <!-- Formulaire -->
+      <div class="contact-form-wrap reveal">
+        <div class="form-header">
+          <span class="form-header-title">Formulaire de contact</span>
+          <div class="form-header-dots">
+            <span></span><span></span><span></span>
           </div>
         </div>
-        <div class="form-row">
-          <label class="form-label" for="fsubject">Sujet</label>
-          <input class="form-input" id="fsubject" type="text" placeholder="Objet du message" autocomplete="off"/>
-        </div>
-        <div class="form-row">
-          <label class="form-label" for="fmessage">Message</label>
-          <textarea class="form-textarea" id="fmessage" placeholder="Votre message..."></textarea>
-        </div>
-        <div class="form-footer">
-          <span class="form-hint">Le formulaire ouvrira votre client mail.</span>
-          <div style="display:flex;align-items:center;gap:14px;">
-            <span id="send-feedback">Message envoyé</span>
-            <button class="btn btn-solid" onclick="sendForm()">Envoyer</button>
+        <div class="form-body">
+          <div class="form-row-2">
+            <div>
+              <label class="form-label" for="fname">Nom</label>
+              <input class="form-input" id="fname" type="text" placeholder="Votre nom" autocomplete="off"/>
+            </div>
+            <div>
+              <label class="form-label" for="femail">Email</label>
+              <input class="form-input" id="femail" type="email" placeholder="votre@email.com" autocomplete="off"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="fsubject">Sujet</label>
+            <input class="form-input" id="fsubject" type="text" placeholder="Objet du message" autocomplete="off"/>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="fmessage">Message</label>
+            <textarea class="form-textarea" id="fmessage" placeholder="Votre message..."></textarea>
+          </div>
+          <div class="form-footer">
+            <span class="form-note">Ouvre votre client mail avec les informations pré-remplies.</span>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span id="send-ok">Message envoyé</span>
+              <button class="btn btn-solid" onclick="sendForm()">Envoyer</button>
+            </div>
           </div>
         </div>
       </div>
@@ -260,16 +120,23 @@
     const email   = document.getElementById('femail').value.trim();
     const subject = document.getElementById('fsubject').value.trim() || 'Contact Portfolio';
     const message = document.getElementById('fmessage').value.trim();
-    if (!message) { alert('Veuillez écrire un message.'); return; }
+
+    if (!message) { alert('Merci d\'écrire un message d\'abord.'); return; }
+
     const body = encodeURIComponent(
       (name  ? 'De : ' + name + '\n' : '') +
       (email ? 'Email : ' + email + '\n\n' : '\n') +
       message
     );
-    const fb = document.getElementById('send-feedback');
-    fb.style.display = 'inline';
-    setTimeout(() => { fb.style.display = 'none'; }, 3000);
-    window.location.href = `mailto:gabriel.popapro94@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+    const ok = document.getElementById('send-ok');
+    ok.style.display = 'inline';
+    setTimeout(() => { ok.style.display = 'none'; }, 3000);
+
+    window.location.href =
+      'mailto:gabriel.popapro94@gmail.com' +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + body;
   }
 </script>
 </body>
